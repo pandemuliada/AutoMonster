@@ -2,6 +2,7 @@ import json
 import logging
 import os
 import sys
+import platform
 import threading
 import time
 from datetime import datetime
@@ -17,10 +18,16 @@ import AutoMonsterErrors
 from AutoMonster import Controller
 from Constants import GUI_COMMANDS, GUI_COMMAND_DESCRIPTIONS
 from command_frame import CommandFrame
-from device_selection_frame import DeviceSelectionFrame
 from macro_dialog import MacroDialog
 from debug_tool import DebugTool
 from utils.config_manager import ConfigManager
+
+MAC_MODE = "--mac" in sys.argv or platform.system() == "Darwin"
+
+if MAC_MODE:
+    from mac_device_selection_frame import MacDeviceSelectionFrame as DeviceSelectionFrame
+else:
+    from device_selection_frame import DeviceSelectionFrame
 
 if os.path.isfile("version.txt"):
     with open("version.txt", "r") as file:
@@ -68,7 +75,10 @@ class ControllerGUI(ctk.CTk):
         self.device_frame.pack_forget()
         self.main_frame.pack(expand=True, fill="both")
         self.geometry("1200x800")  # Set size for main interface
-        self.state("zoomed")  # Maximize window
+        if platform.system() == "Darwin":
+            self.attributes("-zoomed", True)
+        else:
+            self.state("zoomed")  # Maximize window
         self.resizable(True, True)
 
     def center_window(self):

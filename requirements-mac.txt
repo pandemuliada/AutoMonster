@@ -1,0 +1,11 @@
+opencv-python>=4.9.0.80
+requests>=2.28.2
+pillow>=10.4.0
+customtkinter>=5.2.2
+wakepy>=0.10.2
+loguru
+mss>=9.0.0
+pyautogui>=0.9.54
+pyobjc-core>=10.0
+pyobjc-framework-Cocoa>=10.0
+pyobjc-framework-Quartz>=10.0
