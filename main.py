@@ -1,10 +1,19 @@
 import os
 import sys
+import platform
+
+# Detect macOS mode early — the scrcpy shim must be installed before any
+# module that transitively imports scrcpy (controller_gui → AutoMonster → features).
+MAC_MODE = "--mac" in sys.argv or platform.system() == "Darwin"
+
+if MAC_MODE:
+    from mac_device_manager import install_scrcpy_shim
+    install_scrcpy_shim()
+
 from tkinter import messagebox
-
 from controller_gui import ControllerGUI
-
 from wakepy import keep
+
 
 def main():
     try:

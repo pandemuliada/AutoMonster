@@ -4,6 +4,59 @@
 
 A Python-based automation tool for Monster Legends, designed to handle repetitive tasks efficiently.
 
+## 🍎 macOS Setup
+
+AutoMonster now supports macOS natively using screen capture and input simulation — no emulator or ADB required.
+
+### Prerequisites
+- **macOS** on Apple Silicon (M1/M2/M3/M4)
+- **Python 3.11+**
+- **Monster Legends** installed from the Mac App Store
+
+### Installation
+```bash
+git clone https://github.com/some-guy250/AutoMonster.git
+cd AutoMonster
+pip install -r requirements-mac.txt
+```
+
+### Grant Permissions
+macOS requires explicit permission for screen capture and input control:
+1. Open **System Settings → Privacy & Security → Screen Recording**
+   - Add your Terminal app (Terminal, iTerm2, etc.) or the Python binary
+2. Open **System Settings → Privacy & Security → Accessibility**
+   - Add the same Terminal app or Python binary
+3. You may need to restart your terminal after granting permissions.
+
+### Running
+```bash
+# Launch Monster Legends first, then:
+python main.py --mac
+```
+
+On macOS the `--mac` flag is auto-detected, so `python main.py` also works when running on a Mac.
+
+### How It Works
+- **Screen capture** via `mss` — captures the game window region
+- **Input simulation** via `pyautogui` — clicks and drags at game-relative coordinates
+- **Window auto-detection** via `pyobjc` — finds the Monster Legends window automatically
+- If auto-detection fails, configure the region manually in `config/mac_config.json`
+
+### Configuration
+The game window region is stored in `config/mac_config.json`:
+```json
+{
+  "game_region": {"x": 0, "y": 0, "width": 1280, "height": 720},
+  "auto_detect_window": true
+}
+```
+You can also configure this through the UI when launching in macOS mode.
+
+### Notes
+- ADB-specific features (battery level, brightness control, device lock) are no-ops on macOS
+- The game window should be visible and not minimized during automation
+- For best results, set the game window to 1280×720
+
 ## 📚 Table of Contents
 
 - [🎯 Introduction](#-introduction)

@@ -1,11 +1,11 @@
 import logging
 import pathlib
 import sys
+import platform
 from typing import List, Callable, Optional
 
 import numpy as np
 import scrcpy
-from adbutils import adb
 
 import AutoMonsterErrors
 import Constants
@@ -17,7 +17,12 @@ from Constants import (
 from HelperFunctions import *
 from utils.logger import setup_logger
 from utils.vision_manager import VisionManager
-from device_manager import DeviceManager
+
+if "--mac" in sys.argv or platform.system() == "Darwin":
+    from mac_device_manager import MacDeviceManager as DeviceManager
+else:
+    from device_manager import DeviceManager
+
 from features.ads import AdManager
 from features.game import GameManager
 from features.battle import BattleManager
